@@ -64,7 +64,7 @@ Respond in this exact JSON format:
 }}
 """
     
-    MAX_RETRIES = 2
+    MAX_RETRIES = 1  # Reduced from 2 to avoid burning through rate limits
     
     def __init__(self, gemini_client: GeminiClient):
         self.gemini = gemini_client

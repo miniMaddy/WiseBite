@@ -71,7 +71,7 @@ class TestVisionAgent:
     
     @pytest.mark.asyncio
     async def test_analyze_retries_on_parse_error(self, mock_gemini):
-        """Should retry on JSON parse error."""
+        """Should retry on JSON parse error (with MAX_RETRIES > 0)."""
         # First call returns invalid JSON, second returns valid
         mock_gemini.analyze_image.side_effect = [
             "invalid json",
@@ -87,6 +87,7 @@ class TestVisionAgent:
         ]
         
         agent = VisionAgent(mock_gemini)
+        agent.MAX_RETRIES = 2  # Allow retries for this test
         result = await agent.analyze(
             image_bytes=b"fake_image_bytes",
             context={"allergies": [], "dietary_preferences": [], "medical_conditions": []}
